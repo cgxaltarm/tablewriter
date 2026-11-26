@@ -1,0 +1,1 @@
+[["LRU.Cap","/tablewriter/go-api/pkg-pkg-twcache.html#method-LRU-Cap",4,1],["LRU.Get","#method-LRU-Get",4,1],["LRU.GetOrCompute","#method-LRU-GetOrCompute",4,1],["LRU.HitRate","#method-LRU-HitRate",4,1],["LRU.Len","#method-LRU-Len",4,1],["LRU.Purge","#method-LRU-Purge",4,1],["LRU.Remove","#method-LRU-Remove",4,1],["LRU.RemoveOldest","#method-LRU-RemoveOldest",4,1]]

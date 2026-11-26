@@ -1,0 +1,1 @@
+[["Markdown","/tablewriter/go-api/pkg-renderer.html#type-Markdown",1,1],["Ocean","#type-Ocean",1,1],["OceanConfig","#type-OceanConfig",1,1],["SVG","#type-SVG",1,1],["SVGConfig","#type-SVGConfig",1,1],["Tint","#type-Tint",1,1],["func BgHex(s string) (Colors, error)","#func-BgHex",2,1],["func BgRGB(r, g, b int) Colors","#func-BgRGB",2,1]]

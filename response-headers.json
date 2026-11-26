@@ -1,0 +1,133 @@
+{
+  "/tablewriter/introduction.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/introduction.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/quickstart.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/quickstart.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/configuration.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/configuration.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/rendering.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/rendering.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/data-input.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/data-input.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/renderers.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/renderers.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/width-truncation.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/width-truncation.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/tw-package.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/tw-package.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/cli.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/cli.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/migration.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/migration.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api/package-root.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api/package-root.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api/pkg-pkg-twcache.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api/pkg-pkg-twcache.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api/pkg-pkg-twwarp.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api/pkg-pkg-twwarp.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api/pkg-pkg-twwidth.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api/pkg-pkg-twwidth.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api/pkg-renderer.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api/pkg-renderer.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api/pkg-tw.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api/pkg-tw.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/go-api.md": {
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Link": "</tablewriter/go-api.html>; rel=\"canonical\", </tablewriter/llms.txt>; rel=\"describedby\""
+  },
+  "/tablewriter/documents.json": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "/tablewriter/llms.txt": {
+    "Content-Type": "text/plain; charset=utf-8"
+  },
+  "/tablewriter/llms-full.txt": {
+    "Content-Type": "text/plain; charset=utf-8"
+  },
+  "/tablewriter/introduction.html": {
+    "Link": "</tablewriter/introduction.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/quickstart.html": {
+    "Link": "</tablewriter/quickstart.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/configuration.html": {
+    "Link": "</tablewriter/configuration.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/rendering.html": {
+    "Link": "</tablewriter/rendering.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/data-input.html": {
+    "Link": "</tablewriter/data-input.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/renderers.html": {
+    "Link": "</tablewriter/renderers.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/width-truncation.html": {
+    "Link": "</tablewriter/width-truncation.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/tw-package.html": {
+    "Link": "</tablewriter/tw-package.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/cli.html": {
+    "Link": "</tablewriter/cli.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/migration.html": {
+    "Link": "</tablewriter/migration.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api/package-root.html": {
+    "Link": "</tablewriter/go-api/package-root.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api/pkg-pkg-twcache.html": {
+    "Link": "</tablewriter/go-api/pkg-pkg-twcache.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api/pkg-pkg-twwarp.html": {
+    "Link": "</tablewriter/go-api/pkg-pkg-twwarp.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api/pkg-pkg-twwidth.html": {
+    "Link": "</tablewriter/go-api/pkg-pkg-twwidth.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api/pkg-renderer.html": {
+    "Link": "</tablewriter/go-api/pkg-renderer.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api/pkg-tw.html": {
+    "Link": "</tablewriter/go-api/pkg-tw.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/go-api.html": {
+    "Link": "</tablewriter/go-api.md>; rel=\"alternate\"; type=\"text/markdown\", </tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  },
+  "/tablewriter/404.html": {
+    "Link": "</tablewriter/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  }
+}

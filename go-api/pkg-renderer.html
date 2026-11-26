@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>renderer - TableWriter</title><meta name="description" content="github.com/olekukonko/tablewriter/renderer"/><meta name="generator" content="Sourcey 3.9.5"/><meta property="og:title" content="renderer - TableWriter"/><meta property="og:description" content="github.com/olekukonko/tablewriter/renderer"/><meta property="og:type" content="website"/><meta property="og:site_name" content="TableWriter"/><meta property="og:image" content="/tablewriter/_og/go-api/pkg-renderer.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:type" content="image/png"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="renderer - TableWriter"/><meta name="twitter:description" content="github.com/olekukonko/tablewriter/renderer"/><meta name="twitter:image" content="/tablewriter/_og/go-api/pkg-renderer.png"/><meta name="sourcey-assets" content="/tablewriter/"/><meta name="sourcey-search-indexes" content="[&quot;/tablewriter/_search/context-72cbcbbb591892bb.json&quot;]"/><meta name="sourcey-search-module" content="/tablewriter/_assets/6aeb69527308be7393c5/sourcey-search.js"/><link rel="alternate" type="text/markdown" href="/tablewriter/go-api/pkg-renderer.md" title="Markdown"/><link rel="describedby" type="text/plain" href="/tablewriter/llms.txt" title="Documentation index"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700;750&amp;display=swap"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=monospace:wght@400;500;550;600;650;700;750&amp;display=swap"/><style>
+    :root {
+      --color-primary: 15 118 110;
+      --color-primary-light: 65 154 145;
+      --color-primary-dark: 7 115 107;
+      --color-primary-ink: 7 115 107;
+      --color-background-light: 255 255 255;
+      --color-background-dark: 11 12 16;
+      
+      --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'monospace', ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
+      --sidebar-width: 18rem;
+      --toc-width: 19rem;
+      --content-max-width: 44rem;
+      --header-height: 7.5rem;
+    }
+    html:has(#navbar) { scroll-padding-top: var(--header-height); }
+    @media (min-width: 1024px) {
+      :root { --header-height: 7rem; }
+    }
+    body { margin: 0; background: rgb(var(--color-background-light)); }
+    .dark body { background: rgb(var(--color-background-dark)); }
+  </style><script src="/tablewriter/_assets/6aeb69527308be7393c5/sourcey-theme.js" data-default="system" data-storage-key="sourcey-theme"></script><link rel="stylesheet" href="/tablewriter/_assets/6aeb69527308be7393c5/sourcey.css"/><link rel="icon" href="/tablewriter/_media/a3f44912149635fa1e62.svg"/></head><body id="sourcey" data-sourcey-theme="default"><div id="page" data-sourcey-theme="default" class="relative antialiased text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))]"><header id="navbar" class="z-30 fixed lg:sticky top-0 w-full"><div class="navbar-band absolute w-full h-full flex-none border-b border-[rgb(var(--color-gray-200)/0.7)] dark:border-[rgb(var(--color-gray-300)/0.06)] bg-[rgb(var(--color-background-light))] dark:bg-[rgb(var(--color-background-dark))]"></div><div class="relative"><div class="sourcey-header-top relative"><div class="sourcey-header-frame flex items-center h-16 min-w-0 mx-4 max-w-[92rem] lg:mx-auto"><div class="sourcey-header-top-inner h-full relative flex-1 flex items-center gap-x-4 min-w-0"><div class="sourcey-header-brand flex-1 flex items-center gap-x-4"><a href="/tablewriter/introduction.html" class="sourcey-logo select-none inline-block"><span class="text-sm font-semibold text-[rgb(var(--color-gray-900))] dark:text-[rgb(var(--color-gray-200))]">TableWriter</span></a></div><div class="sourcey-header-search relative hidden lg:flex items-center flex-1 z-20 gap-2"><button id="search-open" type="button" aria-keyshortcuts="/" class="sourcey-search-control group flex pointer-events-auto rounded-[var(--sourcey-control-radius)] w-full items-center text-sm leading-6 h-[var(--sourcey-control-height)] pl-3.5 pr-3 text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))] ring-1 ring-[rgb(var(--color-gray-400)/0.3)] hover:ring-[rgb(var(--color-gray-600)/0.3)] dark:ring-[rgb(var(--color-gray-600)/0.3)] dark:hover:ring-[rgb(var(--color-gray-500)/0.3)] justify-between truncate gap-2 min-w-[43px] cursor-pointer bg-[rgb(var(--color-background-light))] dark:bg-[rgb(var(--color-background-dark))] dark:brightness-110 dark:hover:brightness-125"><div class="flex items-center gap-2 min-w-[42px]"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="min-w-4 flex-none"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><div class="truncate min-w-0">Search documentation…</div></div><kbd aria-hidden="true">/</kbd></button></div><div class="sourcey-header-end contents"><div class="sourcey-header-actions flex-1 relative hidden lg:flex items-center ml-auto justify-end"><nav class="text-sm" aria-label="Site links"><ul class="flex gap-x-1 items-center"><li><a href="https://github.com/olekukonko/tablewriter" target="_blank" rel="noopener" aria-label="GitHub" class="sourcey-header-link flex items-center justify-center h-8 whitespace-nowrap w-8 text-[rgb(var(--color-gray-500))] hover:text-[rgb(var(--color-gray-700))] dark:text-[rgb(var(--color-gray-400))] dark:hover:text-[rgb(var(--color-gray-300))]"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" class="sourcey-social-icon flex-none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li></ul></nav></div><div class="flex items-center gap-1 lg:gap-0"><button id="search-open-mobile" type="button" aria-label="Search" class="text-[rgb(var(--color-gray-500))] w-11 h-11 lg:hidden flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="min-w-4 flex-none"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button><button id="theme-toggle" type="button" aria-label="Switch to dark mode" data-light-label="Switch to light mode" data-dark-label="Switch to dark mode" class="w-11 h-11 lg:w-8 lg:h-8 p-2 flex items-center justify-center cursor-pointer text-[rgb(var(--color-gray-400))] hover:text-[rgb(var(--color-gray-600))] dark:text-[rgb(var(--color-gray-500))] dark:hover:text-[rgb(var(--color-gray-300))]"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" class="h-4 w-4 block dark:hidden"><g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.11V2"></path><path d="M12.87 3.13L12.24 3.76"></path><path d="M14.89 8H14"></path><path d="M12.87 12.87L12.24 12.24"></path><path d="M8 14.89V14"></path><path d="M3.13 12.87L3.76 12.24"></path><path d="M1.11 8H2"></path><path d="M3.13 3.13L3.76 3.76"></path><circle cx="8" cy="8" r="3.78"></circle></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-4 w-4 hidden dark:block"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button type="button" data-drawer-slide="right" aria-label="Open navigation" class="text-[rgb(var(--color-gray-500))] w-11 h-11 lg:hidden flex items-center justify-center hover:text-[rgb(var(--color-gray-600))]"><svg class="h-4" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"></path></svg></button></div></div></div></div></div><div class="sourcey-header-navigation max-w-[92rem] mx-auto" data-desktop="true"><div class="sourcey-mobile-trail"><div class="flex items-center min-w-0 space-x-3 leading-6 whitespace-nowrap"><span class="flex items-center space-x-3 shrink-0 text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))]"><span>Go API</span><svg width="3" height="24" viewBox="0 -9 3 24" class="h-5 overflow-visible shrink-0"><path d="M0 0L3 3L0 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="font-semibold text-[rgb(var(--color-gray-900))] dark:text-[rgb(var(--color-gray-200))] truncate min-w-0">renderer</span></div></div><nav class="sourcey-section-tabs" aria-label="Documentation sections"><a href="/tablewriter/introduction.html" class="group relative h-full gap-2 flex items-center font-medium cursor-pointer transition-colors text-[rgb(var(--color-gray-600))] dark:text-[rgb(var(--color-gray-400))] hover:text-[rgb(var(--color-gray-800))] dark:hover:text-[rgb(var(--color-gray-300))]">Documentation<div class="absolute bottom-0 h-[1.5px] w-full left-0 group-hover:bg-[rgb(var(--color-gray-200))] dark:group-hover:bg-[rgb(var(--color-gray-700))]"></div></a><a href="/tablewriter/go-api.html" class="group relative h-full gap-2 flex items-center font-medium cursor-pointer transition-colors text-[rgb(var(--color-gray-800))] dark:text-[rgb(var(--color-gray-200))] [text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor]">Go API<div class="absolute bottom-0 h-[1.5px] w-full left-0 bg-[rgb(var(--color-primary))] dark:bg-[rgb(var(--color-primary-light))]"></div></a></nav></div></div></header><span class="fixed inset-0 bg-[rgb(var(--color-background-light))] dark:bg-[rgb(var(--color-background-dark))] -z-10 pointer-events-none"></span><div class="max-w-[92rem] mx-auto relative px-4 lg:px-8"><div id="sidebar" class="sourcey-nav-host"><dialog id="mobile-nav" class="mobile-nav-dialog sourcey-responsive-nav"><div class="lg:hidden pt-5 px-4 shrink-0"><div class="drawer-dropdown"><button id="drawer-group-toggle" type="button" class="drawer-dropdown-trigger" aria-expanded="false"><span class="drawer-dropdown-label">Go API</span><svg class="drawer-dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><ul id="drawer-group-list" class="drawer-dropdown-list" style="display:none"><li><a href="/tablewriter/introduction.html" class="drawer-dropdown-item">Documentation</a></li><li><a href="/tablewriter/go-api.html" class="drawer-dropdown-item active">Go API</a></li></ul></div></div><div class="sourcey-nav-context"></div><nav id="nav" class="sourcey-nav-scroll pt-5 pb-3 px-4 flex-1 overflow-y-auto" aria-label="Go API" data-sourcey-sidebar-scroll="true" data-sourcey-sidebar-tab="go-api"><div><span class="nav-group-label">Go API</span><ul class="space-y-px"><li><a href="/tablewriter/go-api.html" class="nav-link"><span class="flex-1 break-words [word-break:break-word]">Overview</span></a></li></ul></div><div class="mt-6 lg:mt-8"><span class="nav-group-label">Pkg</span><ul class="space-y-px"><li><a href="/tablewriter/go-api/pkg-pkg-twcache.html" class="nav-link"><span class="flex-1 break-words [word-break:break-word]">pkg/twcache</span></a></li><li><a href="/tablewriter/go-api/pkg-pkg-twwarp.html" class="nav-link"><span class="flex-1 break-words [word-break:break-word]">pkg/twwarp</span></a></li><li><a href="/tablewriter/go-api/pkg-pkg-twwidth.html" class="nav-link"><span class="flex-1 break-words [word-break:break-word]">pkg/twwidth</span></a></li></ul></div><div class="mt-6 lg:mt-8"><span class="nav-group-label">Renderer</span><ul class="space-y-px"><li><a href="/tablewriter/go-api/pkg-renderer.html" class="nav-link active" aria-current="page"><span class="flex-1 break-words [word-break:break-word]">renderer</span></a></li></ul></div><div class="mt-6 lg:mt-8"><span class="nav-group-label">Root</span><ul class="space-y-px"><li><a href="/tablewriter/go-api/package-root.html" class="nav-link"><span class="flex-1 break-words [word-break:break-word]">tablewriter</span></a></li></ul></div><div class="mt-6 lg:mt-8"><span class="nav-group-label">Tw</span><ul class="space-y-px"><li><a href="/tablewriter/go-api/pkg-tw.html" class="nav-link"><span class="flex-1 break-words [word-break:break-word]">tw</span></a></li></ul></div></nav><div class="lg:hidden px-4 py-3 border-t border-[rgb(var(--color-gray-200)/0.7)] dark:border-[rgb(var(--color-gray-800)/0.5)] shrink-0"><ul><li><a href="https://github.com/olekukonko/tablewriter" target="_blank" rel="noopener" class="flex items-center gap-2.5 min-h-11 text-[rgb(var(--color-gray-600))] hover:text-[rgb(var(--color-gray-900))] dark:text-[rgb(var(--color-gray-400))] dark:hover:text-[rgb(var(--color-gray-200))]"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" class="sourcey-social-icon flex-none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li></ul></div></dialog></div><main id="docs"><div class="flex flex-row-reverse gap-8 box-border w-full"><aside id="toc" aria-labelledby="sourcey-toc-label" class="hidden xl:flex self-start sticky xl:flex-col max-w-[28rem] xl:mr-4 z-[21]" style="height: calc(100vh - var(--header-height) - 2.5rem); top: calc(var(--header-height) + 2.5rem)"><div class="z-10 hidden xl:flex box-border max-h-full pl-10 w-[19rem]"><div class="text-[rgb(var(--color-gray-600))] text-sm leading-6 w-[16.5rem] overflow-y-auto space-y-2 pb-4 -mt-10 pt-10"><p id="sourcey-toc-label" class="font-medium text-[rgb(var(--color-gray-700))] dark:text-[rgb(var(--color-gray-300))] flex items-center gap-2"><svg class="shrink-0" width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>On this page</p><nav aria-labelledby="sourcey-toc-label"><ul><li><a href="#functions" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors py-1 font-medium">Functions</a><ul class="mb-2"><li><a href="#func-BgHex" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">BgHex</a></li><li><a href="#func-BgRGB" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">BgRGB</a></li><li><a href="#func-Hex" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Hex</a></li><li><a href="#func-NewBlueprint" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewBlueprint</a></li><li><a href="#func-NewColorized" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewColorized</a></li><li><a href="#func-NewHTML" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewHTML</a></li><li><a href="#func-NewJunction" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewJunction</a></li><li><a href="#func-NewMarkdown" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewMarkdown</a></li><li><a href="#func-NewOcean" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewOcean</a></li><li><a href="#func-NewSVG" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">NewSVG</a></li><li><a href="#func-RGB" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">RGB</a></li></ul></li><li><a href="#types" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors py-1 font-medium">Types</a><ul class="mb-2"><li><a href="#type-Blueprint" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Blueprint</a></li><li><a href="#type-Colorized" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Colorized</a></li><li><a href="#type-ColorizedConfig" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">ColorizedConfig</a></li><li><a href="#type-Colors" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Colors</a></li><li><a href="#type-HTML" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">HTML</a></li><li><a href="#type-HTMLConfig" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">HTMLConfig</a></li><li><a href="#type-Junction" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Junction</a></li><li><a href="#type-JunctionContext" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">JunctionContext</a></li><li><a href="#type-Markdown" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Markdown</a></li><li><a href="#type-Ocean" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Ocean</a></li><li><a href="#type-OceanConfig" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">OceanConfig</a></li><li><a href="#type-SVG" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">SVG</a></li><li><a href="#type-SVGConfig" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">SVGConfig</a></li><li><a href="#type-Tint" class="toc-item break-words block hover:text-[rgb(var(--color-gray-900))] dark:hover:text-[rgb(var(--color-gray-300))] dark:text-[rgb(var(--color-gray-400))] transition-colors pl-3 py-1 text-[rgb(var(--color-gray-500))]">Tint</a></li></ul></li></ul></nav></div></div></aside><div class="relative grow box-border flex-col w-full mx-auto px-1 min-w-0 lg:pl-[23.7rem] lg:-ml-12 lg:mr-4 xl:mr-0 xl:w-[calc(100%-28rem)]" id="content-area"><header class="relative leading-none"><div class="mt-0.5 space-y-2.5"><div class="h-5 text-[rgb(var(--color-primary-ink))] dark:text-[rgb(var(--color-primary-light))] text-sm font-semibold">Renderer</div><div class="flex flex-col sm:flex-row items-start sm:items-center relative gap-2 min-w-0"><h1 class="text-2xl sm:text-3xl text-[rgb(var(--color-gray-900))] tracking-tight dark:text-[rgb(var(--color-gray-200))] font-bold" style="overflow-wrap: anywhere">renderer</h1></div></div><div class="page-description mt-2 text-lg prose prose-gray dark:prose-invert" style="overflow-wrap: anywhere"><span>github.com/olekukonko/tablewriter/renderer</span></div></header><div class="prose prose-gray dark:prose-invert relative mt-8 mb-14 max-w-none"><p class="godoc-import"><code>import "github.com/olekukonko/tablewriter/renderer"</code></p>
+<nav class="godoc-toc not-prose" aria-labelledby="godoc-index"><p id="godoc-index" class="godoc-toc-label">Index</p><ul><li><a href="#functions">Functions</a></li><li class="godoc-toc-sub"><a href="#func-BgHex">func BgHex(s string) (Colors, error)</a></li><li class="godoc-toc-sub"><a href="#func-BgRGB">func BgRGB(r, g, b int) Colors</a></li><li class="godoc-toc-sub"><a href="#func-Hex">func Hex(s string) (Colors, error)</a></li><li class="godoc-toc-sub"><a href="#func-NewBlueprint">func NewBlueprint(configs ...tw.Rendition) *Blueprint</a></li><li class="godoc-toc-sub"><a href="#func-NewColorized">func NewColorized(configs ...ColorizedConfig) *Colorized</a></li><li class="godoc-toc-sub"><a href="#func-NewHTML">func NewHTML(configs ...HTMLConfig) *HTML</a></li><li class="godoc-toc-sub"><a href="#func-NewJunction">func NewJunction(ctx JunctionContext) *Junction</a></li><li class="godoc-toc-sub"><a href="#func-NewMarkdown">func NewMarkdown(configs ...tw.Rendition) *Markdown</a></li><li class="godoc-toc-sub"><a href="#func-NewOcean">func NewOcean(oceanConfig ...OceanConfig) *Ocean</a></li><li class="godoc-toc-sub"><a href="#func-NewSVG">func NewSVG(configs ...SVGConfig) *SVG</a></li><li class="godoc-toc-sub"><a href="#func-RGB">func RGB(r, g, b int) Colors</a></li><li><a href="#types">Types</a></li><li class="godoc-toc-sub"><a href="#type-Blueprint">type Blueprint</a></li><li class="godoc-toc-sub"><a href="#type-Colorized">type Colorized</a></li><li class="godoc-toc-sub"><a href="#type-ColorizedConfig">type ColorizedConfig</a></li><li class="godoc-toc-sub"><a href="#type-Colors">type Colors</a></li><li class="godoc-toc-sub"><a href="#type-HTML">type HTML</a></li><li class="godoc-toc-sub"><a href="#type-HTMLConfig">type HTMLConfig</a></li><li class="godoc-toc-sub"><a href="#type-Junction">type Junction</a></li><li class="godoc-toc-sub"><a href="#type-JunctionContext">type JunctionContext</a></li><li class="godoc-toc-sub"><a href="#type-Markdown">type Markdown</a></li><li class="godoc-toc-sub"><a href="#type-Ocean">type Ocean</a></li><li class="godoc-toc-sub"><a href="#type-OceanConfig">type OceanConfig</a></li><li class="godoc-toc-sub"><a href="#type-SVG">type SVG</a></li><li class="godoc-toc-sub"><a href="#type-SVGConfig">type SVGConfig</a></li><li class="godoc-toc-sub"><a href="#type-Tint">type Tint</a></li></ul></nav>
+<h2 id="functions">Functions</h2>
+<section class="godoc-func" id="func-BgHex">
+<h3 class="godoc-symbol">func BgHex(s string) (Colors, error)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/rgb.go#L69" target="_blank" rel="noopener">Source: renderer/rgb.go:69</a></p>
+<div class="godoc-doc"><p>BgHex behaves like Hex but returns background Colors.</p></div>
+</section>
+<section class="godoc-func" id="func-BgRGB">
+<h3 class="godoc-symbol">func BgRGB(r, g, b int) Colors</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/rgb.go#L52" target="_blank" rel="noopener">Source: renderer/rgb.go:52</a></p>
+<div class="godoc-doc"><p>BgRGB returns background Colors for a 24-bit (&quot;true color&quot;) value. It behaves like RGB but sets the background rather than the foreground.</p></div>
+</section>
+<section class="godoc-func" id="func-Hex">
+<h3 class="godoc-symbol">func Hex(s string) (Colors, error)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/rgb.go#L60" target="_blank" rel="noopener">Source: renderer/rgb.go:60</a></p>
+<div class="godoc-doc"><p>Hex parses a hexadecimal color string and returns foreground Colors for the equivalent 24-bit color. Both the shorthand &quot;#RGB&quot; and full &quot;#RRGGBB&quot; forms are accepted, with or without the leading &#39;#&#39;. An error is returned for strings that are not a valid hex color.</p></div>
+</section>
+<section class="godoc-func" id="func-NewBlueprint">
+<h3 class="godoc-symbol">func NewBlueprint(configs ...tw.Rendition) *Blueprint</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L21" target="_blank" rel="noopener">Source: renderer/blueprint.go:21</a></p>
+<div class="godoc-doc"><p>NewBlueprint creates a new Blueprint instance with optional custom configurations.</p></div>
+</section>
+<section class="godoc-func" id="func-NewColorized">
+<h3 class="godoc-symbol">func NewColorized(configs ...ColorizedConfig) *Colorized</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L38" target="_blank" rel="noopener">Source: renderer/colorized.go:38</a></p>
+<div class="godoc-doc"><p>NewColorized creates a Colorized renderer with the specified configuration, falling back to defaults if none provided. Only the first config is used if multiple are passed.</p></div>
+</section>
+<section class="godoc-func" id="func-NewHTML">
+<h3 class="godoc-symbol">func NewHTML(configs ...HTMLConfig) *HTML</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L45" target="_blank" rel="noopener">Source: renderer/html.go:45</a></p>
+<div class="godoc-doc"><p>NewHTML initializes an HTML renderer with the given w, debug setting, and optional configuration. It panics if the w is nil and applies defaults for unset config fields. Update: see <a href="https://github.com/olekukonko/tablewriter/issues/258" target="_blank" rel="noopener">https://github.com/olekukonko/tablewriter/issues/258</a></p></div>
+</section>
+<section class="godoc-func" id="func-NewJunction">
+<h3 class="godoc-symbol">func NewJunction(ctx JunctionContext) *Junction</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L33" target="_blank" rel="noopener">Source: renderer/junction.go:33</a></p>
+<div class="godoc-doc"><p>NewJunction initializes a Junction with the given symbols, context, and tints. If debug is nil, a no-op debug function is used.</p></div>
+</section>
+<section class="godoc-func" id="func-NewMarkdown">
+<h3 class="godoc-symbol">func NewMarkdown(configs ...tw.Rendition) *Markdown</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L27" target="_blank" rel="noopener">Source: renderer/markdown.go:27</a></p>
+<div class="godoc-doc"><p>NewMarkdown initializes a Markdown renderer with defaults tailored for Markdown.</p></div>
+</section>
+<section class="godoc-func" id="func-NewOcean">
+<h3 class="godoc-symbol">func NewOcean(oceanConfig ...OceanConfig) *Ocean</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L29" target="_blank" rel="noopener">Source: renderer/ocean.go:29</a></p>
+</section>
+<section class="godoc-func" id="func-NewSVG">
+<h3 class="godoc-symbol">func NewSVG(configs ...SVGConfig) *SVG</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L69" target="_blank" rel="noopener">Source: renderer/svg.go:69</a></p>
+<div class="godoc-doc"><p>NewSVG creates a new SVG renderer with configuration. Parameter configs provides optional SVGConfig; defaults used if empty. Returns a configured SVG instance.</p></div>
+</section>
+<section class="godoc-func" id="func-RGB">
+<h3 class="godoc-symbol">func RGB(r, g, b int) Colors</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/rgb.go#L46" target="_blank" rel="noopener">Source: renderer/rgb.go:46</a></p>
+<div class="godoc-doc"><p>RGB returns foreground Colors for a 24-bit (&quot;true color&quot;) value. Each of r, g and b is a channel in the range 0-255; values outside that range are clamped.</p>
+<p>The result is a plain Colors slice, so it can be used anywhere Colors are accepted and combined with regular attributes via append, for example:</p>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint</span>{<span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">FG</span>: <span style="--shiki-light:#8250DF;--shiki-dark:#DCDCAA">append</span>(<span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">renderer</span>.<span style="--shiki-light:#8250DF;--shiki-dark:#DCDCAA">RGB</span>(<span style="--shiki-light:#0550AE;--shiki-dark:#B5CEA8">255</span>, <span style="--shiki-light:#0550AE;--shiki-dark:#B5CEA8">128</span>, <span style="--shiki-light:#0550AE;--shiki-dark:#B5CEA8">0</span>), <span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">color</span>.<span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">Bold</span>)}</span></code></pre></div>
+</div><p>Terminals that do not support 24-bit color may ignore or approximate the sequence.</p></div>
+</section>
+<h2 id="types">Types</h2>
+<section class="godoc-type" id="type-Blueprint">
+<h3 class="godoc-symbol">type Blueprint</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L14" target="_blank" rel="noopener">Source: renderer/blueprint.go:14</a></p>
+<div class="godoc-doc"><p>Blueprint implements a primary table rendering engine with customizable borders and alignments.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Blueprint </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-Blueprint-Close">
+<h3 class="godoc-symbol">func (f *Blueprint) Close() error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L51" target="_blank" rel="noopener">Source: renderer/blueprint.go:51</a></p>
+<div class="godoc-doc"><p>Close performs cleanup (no-op in this implementation).</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Config">
+<h3 class="godoc-symbol">func (f *Blueprint) Config() tw.Rendition</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L57" target="_blank" rel="noopener">Source: renderer/blueprint.go:57</a></p>
+<div class="godoc-doc"><p>Config returns the renderer&#39;s current configuration.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Footer">
+<h3 class="godoc-symbol">func (f *Blueprint) Footer(footers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L62" target="_blank" rel="noopener">Source: renderer/blueprint.go:62</a></p>
+<div class="godoc-doc"><p>Footer renders the table footer section with configured formatting.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Header">
+<h3 class="godoc-symbol">func (f *Blueprint) Header(headers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L70" target="_blank" rel="noopener">Source: renderer/blueprint.go:70</a></p>
+<div class="godoc-doc"><p>Header renders the table header section with configured formatting.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Line">
+<h3 class="godoc-symbol">func (f *Blueprint) Line(ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L79" target="_blank" rel="noopener">Source: renderer/blueprint.go:79</a></p>
+<div class="godoc-doc"><p>Line renders a full horizontal row line with junctions and segments.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Logger">
+<h3 class="godoc-symbol">func (f *Blueprint) Logger(logger *ll.Logger)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L250" target="_blank" rel="noopener">Source: renderer/blueprint.go:250</a></p>
+<div class="godoc-doc"><p>Logger sets the logger for the Blueprint instance.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Rendition">
+<h3 class="godoc-symbol">func (f *Blueprint) Rendition(config tw.Rendition)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L603" target="_blank" rel="noopener">Source: renderer/blueprint.go:603</a></p>
+<div class="godoc-doc"><p>Rendition updates the Blueprint&#39;s configuration.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Row">
+<h3 class="godoc-symbol">func (f *Blueprint) Row(row []string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L255" target="_blank" rel="noopener">Source: renderer/blueprint.go:255</a></p>
+<div class="godoc-doc"><p>Row renders a table data row with configured formatting.</p></div>
+</section>
+<section class="godoc-func" id="method-Blueprint-Start">
+<h3 class="godoc-symbol">func (f *Blueprint) Start(w io.Writer) error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go#L265" target="_blank" rel="noopener">Source: renderer/blueprint.go:265</a></p>
+<div class="godoc-doc"><p>Start initializes the rendering process (no-op in this implementation).</p></div>
+</section>
+</section>
+<section class="godoc-type" id="type-Colorized">
+<h3 class="godoc-symbol">type Colorized</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L27" target="_blank" rel="noopener">Source: renderer/colorized.go:27</a></p>
+<div class="godoc-doc"><p>Colorized renders colored ASCII tables with customizable borders, colors, and alignments.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Colorized </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-Colorized-Close">
+<h3 class="godoc-symbol">func (c *Colorized) Close() error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L116" target="_blank" rel="noopener">Source: renderer/colorized.go:116</a></p>
+<div class="godoc-doc"><p>Close performs cleanup (no-op in this implementation).</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Config">
+<h3 class="godoc-symbol">func (c *Colorized) Config() tw.Rendition</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L122" target="_blank" rel="noopener">Source: renderer/colorized.go:122</a></p>
+<div class="godoc-doc"><p>Config returns the renderer&#39;s configuration as a Rendition.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Debug">
+<h3 class="godoc-symbol">func (c *Colorized) Debug() []string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L132" target="_blank" rel="noopener">Source: renderer/colorized.go:132</a></p>
+<div class="godoc-doc"><p>Debug returns the accumulated debug trace messages.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Footer">
+<h3 class="godoc-symbol">func (c *Colorized) Footer(footers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L137" target="_blank" rel="noopener">Source: renderer/colorized.go:137</a></p>
+<div class="godoc-doc"><p>Footer renders the table footer with configured colors and formatting.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Header">
+<h3 class="godoc-symbol">func (c *Colorized) Header(headers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L153" target="_blank" rel="noopener">Source: renderer/colorized.go:153</a></p>
+<div class="godoc-doc"><p>Header renders the table header with configured colors and formatting.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Line">
+<h3 class="godoc-symbol">func (c *Colorized) Line(ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L169" target="_blank" rel="noopener">Source: renderer/colorized.go:169</a></p>
+<div class="godoc-doc"><p>Line renders a horizontal row line with colored junctions and segments, skipping zero-width columns.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Logger">
+<h3 class="godoc-symbol">func (c *Colorized) Logger(logger *ll.Logger)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L310" target="_blank" rel="noopener">Source: renderer/colorized.go:310</a></p>
+<div class="godoc-doc"><p>Logger sets the logger for the Colorized instance.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Rendition">
+<h3 class="godoc-symbol">func (c *Colorized) Rendition(newRendition tw.Rendition)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L689" target="_blank" rel="noopener">Source: renderer/colorized.go:689</a></p>
+<div class="godoc-doc"><p>Rendition updates the parts of ColorizedConfig that correspond to tw.Rendition by merging the provided newRendition. Color-specific Tints are not modified.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Reset">
+<h3 class="godoc-symbol">func (c *Colorized) Reset()</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L315" target="_blank" rel="noopener">Source: renderer/colorized.go:315</a></p>
+<div class="godoc-doc"><p>Reset clears the renderer&#39;s internal state, including debug traces.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Row">
+<h3 class="godoc-symbol">func (c *Colorized) Row(row []string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L321" target="_blank" rel="noopener">Source: renderer/colorized.go:321</a></p>
+<div class="godoc-doc"><p>Row renders a table data row with configured colors and formatting.</p></div>
+</section>
+<section class="godoc-func" id="method-Colorized-Start">
+<h3 class="godoc-symbol">func (c *Colorized) Start(w io.Writer) error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L337" target="_blank" rel="noopener">Source: renderer/colorized.go:337</a></p>
+<div class="godoc-doc"><p>Start initializes the rendering process (no-op in this implementation).</p></div>
+</section>
+</section>
+<section class="godoc-type" id="type-ColorizedConfig">
+<h3 class="godoc-symbol">type ColorizedConfig</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/colorized.go#L15" target="_blank" rel="noopener">Source: renderer/colorized.go:15</a></p>
+<div class="godoc-doc"><p>ColorizedConfig holds configuration for the Colorized table renderer.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">ColorizedConfig </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Borders   </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">tw</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Border   </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Border visibility settings</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Settings  </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">tw</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Settings </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Rendering behavior settings (e.g., separators, whitespace)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Header    </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint        </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Colors for header cells</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Column    </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint        </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Colors for row cells</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Footer    </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint        </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Colors for footer cells</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Border    </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint        </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Colors for borders and lines</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Separator </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint        </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Colors for column separators</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Symbols   </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">tw</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Symbols  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Symbols for table drawing (e.g., corners, lines)</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<details class="godoc-fields" open><summary>Fields</summary><ul><li class="godoc-field"><code class="godoc-field-sig">Borders <span class="godoc-field-type">tw.Border</span></code> <div class="godoc-field-doc"><p>Border visibility settings</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Settings <span class="godoc-field-type">tw.Settings</span></code> <div class="godoc-field-doc"><p>Rendering behavior settings (e.g., separators, whitespace)</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Header <span class="godoc-field-type">Tint</span></code> <div class="godoc-field-doc"><p>Colors for header cells</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Column <span class="godoc-field-type">Tint</span></code> <div class="godoc-field-doc"><p>Colors for row cells</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Footer <span class="godoc-field-type">Tint</span></code> <div class="godoc-field-doc"><p>Colors for footer cells</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Border <span class="godoc-field-type">Tint</span></code> <div class="godoc-field-doc"><p>Colors for borders and lines</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Separator <span class="godoc-field-type">Tint</span></code> <div class="godoc-field-doc"><p>Colors for column separators</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Symbols <span class="godoc-field-type">tw.Symbols</span></code> <div class="godoc-field-doc"><p>Symbols for table drawing (e.g., corners, lines)</p></div></li></ul></details>
+</section>
+<section class="godoc-type" id="type-Colors">
+<h3 class="godoc-symbol">type Colors</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/tint.go#L6" target="_blank" rel="noopener">Source: renderer/tint.go:6</a></p>
+<div class="godoc-doc"><p>Colors is a slice of color attributes for use with fatih/color, such as color.FgWhite or color.Bold.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Colors </span>[]<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">color</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Attribute</span></span></code></pre></div>
+</div>
+</section>
+<section class="godoc-type" id="type-HTML">
+<h3 class="godoc-symbol">type HTML</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L29" target="_blank" rel="noopener">Source: renderer/html.go:29</a></p>
+<div class="godoc-doc"><p>HTML renders tables in HTML format with customizable classes and content handling.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">HTML </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-HTML-Close">
+<h3 class="godoc-symbol">func (h *HTML) Close() error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L442" target="_blank" rel="noopener">Source: renderer/html.go:442</a></p>
+<div class="godoc-doc"><p>Close ensures all open HTML tags (&lt;table&gt;, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;) are properly closed.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Config">
+<h3 class="godoc-symbol">func (h *HTML) Config() tw.Rendition</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L77" target="_blank" rel="noopener">Source: renderer/html.go:77</a></p>
+<div class="godoc-doc"><p>Config returns a Rendition representation of the current configuration.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Debug">
+<h3 class="godoc-symbol">func (h *HTML) Debug() []string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L95" target="_blank" rel="noopener">Source: renderer/html.go:95</a></p>
+<div class="godoc-doc"><p>Debug returns the accumulated debug trace messages.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Footer">
+<h3 class="godoc-symbol">func (h *HTML) Footer(footers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L296" target="_blank" rel="noopener">Source: renderer/html.go:296</a></p>
+<div class="godoc-doc"><p>Footer renders the &lt;tfoot&gt; section with footer rows, supporting horizontal merges.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Header">
+<h3 class="godoc-symbol">func (h *HTML) Header(headers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L138" target="_blank" rel="noopener">Source: renderer/html.go:138</a></p>
+<div class="godoc-doc"><p>Header renders the &lt;thead&gt; section with header rows, supporting horizontal merges.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Line">
+<h3 class="godoc-symbol">func (h *HTML) Line(ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L428" target="_blank" rel="noopener">Source: renderer/html.go:428</a></p>
+<div class="godoc-doc"><p>Line is a no-op for HTML rendering, as structural lines are handled by tags.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Logger">
+<h3 class="godoc-symbol">func (h *HTML) Logger(logger *ll.Logger)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L72" target="_blank" rel="noopener">Source: renderer/html.go:72</a></p>
+</section>
+<section class="godoc-func" id="method-HTML-Reset">
+<h3 class="godoc-symbol">func (h *HTML) Reset()</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L431" target="_blank" rel="noopener">Source: renderer/html.go:431</a></p>
+<div class="godoc-doc"><p>Reset clears the renderer&#39;s internal state, including debug traces and merge tracking.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Row">
+<h3 class="godoc-symbol">func (h *HTML) Row(row []string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L219" target="_blank" rel="noopener">Source: renderer/html.go:219</a></p>
+<div class="godoc-doc"><p>Row renders a &lt;tr&gt; element within &lt;tbody&gt;, supporting horizontal and vertical merges.</p></div>
+</section>
+<section class="godoc-func" id="method-HTML-Start">
+<h3 class="godoc-symbol">func (h *HTML) Start(w io.Writer) error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L100" target="_blank" rel="noopener">Source: renderer/html.go:100</a></p>
+<div class="godoc-doc"><p>Start begins the HTML table rendering by opening the &lt;table&gt; tag.</p></div>
+</section>
+</section>
+<section class="godoc-type" id="type-HTMLConfig">
+<h3 class="godoc-symbol">type HTMLConfig</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/html.go#L16" target="_blank" rel="noopener">Source: renderer/html.go:16</a></p>
+<div class="godoc-doc"><p>HTMLConfig defines settings for the HTML table renderer.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">HTMLConfig </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	EscapeContent  </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">bool   </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Whether to escape cell content</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	AddLinesTag    </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">bool   </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Whether to wrap multiline content in &lt;lines&gt; tags</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	TableClass     </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;table&gt;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	HeaderClass    </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;thead&gt;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	BodyClass      </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;tbody&gt;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FooterClass    </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;tfoot&gt;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	RowClass       </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;tr&gt; in body</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	HeaderRowClass </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;tr&gt; in header</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FooterRowClass </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// CSS class for &lt;tr&gt; in footer</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<details class="godoc-fields" open><summary>Fields</summary><ul><li class="godoc-field"><code class="godoc-field-sig">EscapeContent <span class="godoc-field-type">bool</span></code> <div class="godoc-field-doc"><p>Whether to escape cell content</p></div></li><li class="godoc-field"><code class="godoc-field-sig">AddLinesTag <span class="godoc-field-type">bool</span></code> <div class="godoc-field-doc"><p>Whether to wrap multiline content in &lt;lines&gt; tags</p></div></li><li class="godoc-field"><code class="godoc-field-sig">TableClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;table&gt;</p></div></li><li class="godoc-field"><code class="godoc-field-sig">HeaderClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;thead&gt;</p></div></li><li class="godoc-field"><code class="godoc-field-sig">BodyClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;tbody&gt;</p></div></li><li class="godoc-field"><code class="godoc-field-sig">FooterClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;tfoot&gt;</p></div></li><li class="godoc-field"><code class="godoc-field-sig">RowClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;tr&gt; in body</p></div></li><li class="godoc-field"><code class="godoc-field-sig">HeaderRowClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;tr&gt; in header</p></div></li><li class="godoc-field"><code class="godoc-field-sig">FooterRowClass <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>CSS class for &lt;tr&gt; in footer</p></div></li></ul></details>
+</section>
+<section class="godoc-type" id="type-Junction">
+<h3 class="godoc-symbol">type Junction</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L12" target="_blank" rel="noopener">Source: renderer/junction.go:12</a></p>
+<div class="godoc-doc"><p>Junction handles rendering of table junction points (corners, intersections) with color support.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Junction </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-Junction-GetSegment">
+<h3 class="godoc-symbol">func (jr *Junction) GetSegment() string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L53" target="_blank" rel="noopener">Source: renderer/junction.go:53</a></p>
+<div class="godoc-doc"><p>GetSegment determines whether to render a colored horizontal line or an empty space based on merge states.</p></div>
+</section>
+<section class="godoc-func" id="method-Junction-RenderJunction">
+<h3 class="godoc-symbol">func (jr *Junction) RenderJunction(leftColIdx, rightColIdx int) string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L157" target="_blank" rel="noopener">Source: renderer/junction.go:157</a></p>
+<div class="godoc-doc"><p>RenderJunction selects and colors the junction symbol between two adjacent columns based on merge states and table position.</p></div>
+</section>
+<section class="godoc-func" id="method-Junction-RenderLeft">
+<h3 class="godoc-symbol">func (jr *Junction) RenderLeft() string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L71" target="_blank" rel="noopener">Source: renderer/junction.go:71</a></p>
+<div class="godoc-doc"><p>RenderLeft selects and colors the leftmost junction symbol for the current row line based on position and merges.</p></div>
+</section>
+<section class="godoc-func" id="method-Junction-RenderRight">
+<h3 class="godoc-symbol">func (jr *Junction) RenderRight(lastColIdx int) string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L103" target="_blank" rel="noopener">Source: renderer/junction.go:103</a></p>
+<div class="godoc-doc"><p>RenderRight selects and colors the rightmost junction symbol for the row line based on position, merges, and last column index.</p></div>
+</section>
+</section>
+<section class="godoc-type" id="type-JunctionContext">
+<h3 class="godoc-symbol">type JunctionContext</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/junction.go#L22" target="_blank" rel="noopener">Source: renderer/junction.go:22</a></p>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">JunctionContext </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Symbols       </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">tw</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Symbols</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Ctx           </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">tw</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Formatting</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	ColIdx        </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">int</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Logger        </span><span style="--shiki-light:#CF222E;--shiki-dark:#D4D4D4">*</span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">ll</span>.<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Logger</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	BorderTint    </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	SeparatorTint </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<details class="godoc-fields" open><summary>Fields</summary><ul><li class="godoc-field"><code class="godoc-field-sig">Symbols <span class="godoc-field-type">tw.Symbols</span></code> </li><li class="godoc-field"><code class="godoc-field-sig">Ctx <span class="godoc-field-type">tw.Formatting</span></code> </li><li class="godoc-field"><code class="godoc-field-sig">ColIdx <span class="godoc-field-type">int</span></code> </li><li class="godoc-field"><code class="godoc-field-sig">Logger <span class="godoc-field-type">*ll.Logger</span></code> </li><li class="godoc-field"><code class="godoc-field-sig">BorderTint <span class="godoc-field-type">Tint</span></code> </li><li class="godoc-field"><code class="godoc-field-sig">SeparatorTint <span class="godoc-field-type">Tint</span></code> </li></ul></details>
+</section>
+<section class="godoc-type" id="type-Markdown">
+<h3 class="godoc-symbol">type Markdown</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L14" target="_blank" rel="noopener">Source: renderer/markdown.go:14</a></p>
+<div class="godoc-doc"><p>Markdown renders tables in Markdown format with customizable settings.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Markdown </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-Markdown-Close">
+<h3 class="godoc-symbol">func (m *Markdown) Close() error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L163" target="_blank" rel="noopener">Source: renderer/markdown.go:163</a></p>
+</section>
+<section class="godoc-func" id="method-Markdown-Config">
+<h3 class="godoc-symbol">func (m *Markdown) Config() tw.Rendition</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L67" target="_blank" rel="noopener">Source: renderer/markdown.go:67</a></p>
+<div class="godoc-doc"><p>Config returns the renderer&#39;s current configuration.</p></div>
+</section>
+<section class="godoc-func" id="method-Markdown-Footer">
+<h3 class="godoc-symbol">func (m *Markdown) Footer(footers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L112" target="_blank" rel="noopener">Source: renderer/markdown.go:112</a></p>
+<div class="godoc-doc"><p>Footer renders the Markdown table footer.</p></div>
+</section>
+<section class="godoc-func" id="method-Markdown-Header">
+<h3 class="godoc-symbol">func (m *Markdown) Header(headers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L77" target="_blank" rel="noopener">Source: renderer/markdown.go:77</a></p>
+<div class="godoc-doc"><p>Header renders the Markdown table header. Separator is deferred until body alignment is known.</p></div>
+</section>
+<section class="godoc-func" id="method-Markdown-Line">
+<h3 class="godoc-symbol">func (m *Markdown) Line(ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L143" target="_blank" rel="noopener">Source: renderer/markdown.go:143</a></p>
+</section>
+<section class="godoc-func" id="method-Markdown-Logger">
+<h3 class="godoc-symbol">func (m *Markdown) Logger(logger *ll.Logger)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L62" target="_blank" rel="noopener">Source: renderer/markdown.go:62</a></p>
+</section>
+<section class="godoc-func" id="method-Markdown-Rendition">
+<h3 class="godoc-symbol">func (m *Markdown) Rendition(config tw.Rendition)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L71" target="_blank" rel="noopener">Source: renderer/markdown.go:71</a></p>
+</section>
+<section class="godoc-func" id="method-Markdown-Reset">
+<h3 class="godoc-symbol">func (m *Markdown) Reset()</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L149" target="_blank" rel="noopener">Source: renderer/markdown.go:149</a></p>
+<div class="godoc-doc"><p>Reset clears the renderer&#39;s internal state, including debug traces.</p></div>
+</section>
+<section class="godoc-func" id="method-Markdown-Row">
+<h3 class="godoc-symbol">func (m *Markdown) Row(row []string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L98" target="_blank" rel="noopener">Source: renderer/markdown.go:98</a></p>
+<div class="godoc-doc"><p>Row renders a Markdown table data row. First row triggers deferred separator if pending.</p></div>
+</section>
+<section class="godoc-func" id="method-Markdown-Start">
+<h3 class="godoc-symbol">func (m *Markdown) Start(w io.Writer) error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/markdown.go#L157" target="_blank" rel="noopener">Source: renderer/markdown.go:157</a></p>
+</section>
+</section>
+<section class="godoc-type" id="type-Ocean">
+<h3 class="godoc-symbol">type Ocean</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L18" target="_blank" rel="noopener">Source: renderer/ocean.go:18</a></p>
+<div class="godoc-doc"><p>Ocean is a streaming table renderer that writes ASCII tables.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Ocean </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-Ocean-Close">
+<h3 class="godoc-symbol">func (o *Ocean) Close() error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L269" target="_blank" rel="noopener">Source: renderer/ocean.go:269</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Config">
+<h3 class="godoc-symbol">func (o *Ocean) Config() tw.Rendition</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L57" target="_blank" rel="noopener">Source: renderer/ocean.go:57</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Footer">
+<h3 class="godoc-symbol">func (o *Ocean) Footer(footers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L149" target="_blank" rel="noopener">Source: renderer/ocean.go:149</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Header">
+<h3 class="godoc-symbol">func (o *Ocean) Header(headers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L105" target="_blank" rel="noopener">Source: renderer/ocean.go:105</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Line">
+<h3 class="godoc-symbol">func (o *Ocean) Line(ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L176" target="_blank" rel="noopener">Source: renderer/ocean.go:176</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Logger">
+<h3 class="godoc-symbol">func (o *Ocean) Logger(logger *ll.Logger)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L53" target="_blank" rel="noopener">Source: renderer/ocean.go:53</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Rendition">
+<h3 class="godoc-symbol">func (o *Ocean) Rendition(config tw.Rendition)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L455" target="_blank" rel="noopener">Source: renderer/ocean.go:455</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Row">
+<h3 class="godoc-symbol">func (o *Ocean) Row(row []string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L133" target="_blank" rel="noopener">Source: renderer/ocean.go:133</a></p>
+</section>
+<section class="godoc-func" id="method-Ocean-Start">
+<h3 class="godoc-symbol">func (o *Ocean) Start(w io.Writer) error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L74" target="_blank" rel="noopener">Source: renderer/ocean.go:74</a></p>
+</section>
+</section>
+<section class="godoc-type" id="type-OceanConfig">
+<h3 class="godoc-symbol">type OceanConfig</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/ocean.go#L15" target="_blank" rel="noopener">Source: renderer/ocean.go:15</a></p>
+<div class="godoc-doc"><p>OceanConfig defines configuration specific to the Ocean renderer.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">OceanConfig </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct</span>{}</span></code></pre></div>
+</div>
+</section>
+<section class="godoc-type" id="type-SVG">
+<h3 class="godoc-symbol">type SVG</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L42" target="_blank" rel="noopener">Source: renderer/svg.go:42</a></p>
+<div class="godoc-doc"><p>SVG implements tw.Renderer for SVG output. Manages SVG element generation and merge tracking.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">SVG </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">	// contains filtered or unexported fields</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<section class="godoc-func" id="method-SVG-Close">
+<h3 class="godoc-symbol">func (s *SVG) Close() error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L309" target="_blank" rel="noopener">Source: renderer/svg.go:309</a></p>
+<div class="godoc-doc"><p>Close finalizes SVG rendering and writes output. Parameter w is the output w. Returns an error if writing fails.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Config">
+<h3 class="godoc-symbol">func (s *SVG) Config() tw.Rendition</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L394" target="_blank" rel="noopener">Source: renderer/svg.go:394</a></p>
+<div class="godoc-doc"><p>Config returns the renderer&#39;s configuration. No parameters are required. Returns a Rendition with border and debug settings.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Debug">
+<h3 class="godoc-symbol">func (s *SVG) Debug() []string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L405" target="_blank" rel="noopener">Source: renderer/svg.go:405</a></p>
+<div class="godoc-doc"><p>Debug returns the renderer&#39;s debug trace. No parameters are required. Returns a slice of debug messages.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Footer">
+<h3 class="godoc-symbol">func (s *SVG) Footer(footers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L423" target="_blank" rel="noopener">Source: renderer/svg.go:423</a></p>
+<div class="godoc-doc"><p>Footer buffers footer lines for SVG rendering. Parameters include w (w), footers (lines), and ctx (formatting). No return value; stores data for later rendering.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Header">
+<h3 class="godoc-symbol">func (s *SVG) Header(headers [][]string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L452" target="_blank" rel="noopener">Source: renderer/svg.go:452</a></p>
+<div class="godoc-doc"><p>Header buffers header lines for SVG rendering. Parameters include w (w), headers (lines), and ctx (formatting). No return value; stores data for later rendering.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Line">
+<h3 class="godoc-symbol">func (s *SVG) Line(ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L464" target="_blank" rel="noopener">Source: renderer/svg.go:464</a></p>
+<div class="godoc-doc"><p>Line handles border rendering (ignored in SVG renderer). Parameters include w (w) and ctx (formatting). No return value; SVG borders are drawn in Close.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Logger">
+<h3 class="godoc-symbol">func (s *SVG) Logger(logger *ll.Logger)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L695" target="_blank" rel="noopener">Source: renderer/svg.go:695</a></p>
+</section>
+<section class="godoc-func" id="method-SVG-Reset">
+<h3 class="godoc-symbol">func (s *SVG) Reset()</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L671" target="_blank" rel="noopener">Source: renderer/svg.go:671</a></p>
+<div class="godoc-doc"><p>Reset clears the renderer&#39;s internal state. No parameters are required. No return value; prepares for new rendering.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Row">
+<h3 class="godoc-symbol">func (s *SVG) Row(rowLine []string, ctx tw.Formatting)</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L690" target="_blank" rel="noopener">Source: renderer/svg.go:690</a></p>
+<div class="godoc-doc"><p>Row buffers a row line for SVG rendering. Parameters include w (w), rowLine (cells), and ctx (formatting). No return value; stores data for later rendering.</p></div>
+</section>
+<section class="godoc-func" id="method-SVG-Start">
+<h3 class="godoc-symbol">func (s *SVG) Start(w io.Writer) error</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L702" target="_blank" rel="noopener">Source: renderer/svg.go:702</a></p>
+<div class="godoc-doc"><p>Start initializes SVG rendering. Parameter w is the output w. Returns nil; prepares internal state.</p></div>
+</section>
+</section>
+<section class="godoc-type" id="type-SVGConfig">
+<h3 class="godoc-symbol">type SVGConfig</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/svg.go#L19" target="_blank" rel="noopener">Source: renderer/svg.go:19</a></p>
+<div class="godoc-doc"><p>SVGConfig holds configuration for the SVG renderer. Fields include font, colors, padding, and merge rendering options. Used to customize SVG output appearance and behavior.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">SVGConfig </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FontFamily              </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// e.g., "Arial, sans-serif"</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FontSize                </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Base font size in SVG units</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	LineHeightFactor        </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Factor for line height (e.g., 1.2)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Padding                 </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Padding inside cells</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	StrokeWidth             </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Line width for borders</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	StrokeColor             </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Color for strokes (e.g., "black")</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	HeaderBG                </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Background color for header</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	RowBG                   </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Background color for rows</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	RowAltBG                </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Alternating row background color</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FooterBG                </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Background color for footer</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	HeaderColor             </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Text color for header</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	RowColor                </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Text color for rows</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FooterColor             </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">string  </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Text color for footer</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	ApproxCharWidthFactor   </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Char width relative to FontSize</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	MinColWidth             </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Minimum column width</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	RenderTWConfigOverrides </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">bool    </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Override SVG alignments with tablewriter</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Debug                   </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">bool    </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Enable debug logging</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	ScaleFactor             </span><span style="--shiki-light:#CF222E;--shiki-dark:#4EC9B0">float64 </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Scaling factor for SVG</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<details class="godoc-fields" open><summary>Fields</summary><ul><li class="godoc-field"><code class="godoc-field-sig">FontFamily <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>e.g., &quot;Arial, sans-serif&quot;</p></div></li><li class="godoc-field"><code class="godoc-field-sig">FontSize <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Base font size in SVG units</p></div></li><li class="godoc-field"><code class="godoc-field-sig">LineHeightFactor <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Factor for line height (e.g., 1.2)</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Padding <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Padding inside cells</p></div></li><li class="godoc-field"><code class="godoc-field-sig">StrokeWidth <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Line width for borders</p></div></li><li class="godoc-field"><code class="godoc-field-sig">StrokeColor <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Color for strokes (e.g., &quot;black&quot;)</p></div></li><li class="godoc-field"><code class="godoc-field-sig">HeaderBG <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Background color for header</p></div></li><li class="godoc-field"><code class="godoc-field-sig">RowBG <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Background color for rows</p></div></li><li class="godoc-field"><code class="godoc-field-sig">RowAltBG <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Alternating row background color</p></div></li><li class="godoc-field"><code class="godoc-field-sig">FooterBG <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Background color for footer</p></div></li><li class="godoc-field"><code class="godoc-field-sig">HeaderColor <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Text color for header</p></div></li><li class="godoc-field"><code class="godoc-field-sig">RowColor <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Text color for rows</p></div></li><li class="godoc-field"><code class="godoc-field-sig">FooterColor <span class="godoc-field-type">string</span></code> <div class="godoc-field-doc"><p>Text color for footer</p></div></li><li class="godoc-field"><code class="godoc-field-sig">ApproxCharWidthFactor <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Char width relative to FontSize</p></div></li><li class="godoc-field"><code class="godoc-field-sig">MinColWidth <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Minimum column width</p></div></li><li class="godoc-field"><code class="godoc-field-sig">RenderTWConfigOverrides <span class="godoc-field-type">bool</span></code> <div class="godoc-field-doc"><p>Override SVG alignments with tablewriter</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Debug <span class="godoc-field-type">bool</span></code> <div class="godoc-field-doc"><p>Enable debug logging</p></div></li><li class="godoc-field"><code class="godoc-field-sig">ScaleFactor <span class="godoc-field-type">float64</span></code> <div class="godoc-field-doc"><p>Scaling factor for SVG</p></div></li></ul></details>
+</section>
+<section class="godoc-type" id="type-Tint">
+<h3 class="godoc-symbol">type Tint</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/tint.go#L9" target="_blank" rel="noopener">Source: renderer/tint.go:9</a></p>
+<div class="godoc-doc"><p>Tint defines foreground and background color settings for table elements, with optional per-column overrides.</p></div>
+<div class="prose-code-block not-prose" data-language="go">
+<div class="prose-code-copy"><button aria-label="Copy code" class="copy-btn" type="button" data-copy-source="code"><svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><title>Copy</title><path d="M14.25 5.25H7.25C6.14543 5.25 5.25 6.14543 5.25 7.25V14.25C5.25 15.3546 6.14543 16.25 7.25 16.25H14.25C15.3546 16.25 16.25 15.3546 16.25 14.25V7.25C16.25 6.14543 15.3546 5.25 14.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.80103 11.998L1.77203 5.07397C1.61003 3.98097 2.36403 2.96397 3.45603 2.80197L10.38 1.77297C11.313 1.63397 12.19 2.16297 12.528 3.00097" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="prose-code-content"><pre class="shiki shiki-themes github-light-default dark-plus" style="--shiki-light:#1f2328;--shiki-dark:#D4D4D4;--shiki-light-bg:#ffffff;--shiki-dark-bg:#1E1E1E" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">type </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint </span><span style="--shiki-light:#CF222E;--shiki-dark:#569CD6">struct </span>{</span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	FG      </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Colors </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Foreground color attributes</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	BG      </span><span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Colors </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Background color attributes</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#9CDCFE">	Columns </span>[]<span style="--shiki-light:#953800;--shiki-dark:#4EC9B0">Tint </span><span style="--shiki-light:#6E7781;--shiki-dark:#6A9955">// Per-column color settings</span></span>
+<span class="line">}</span></code></pre></div>
+</div>
+<details class="godoc-fields" open><summary>Fields</summary><ul><li class="godoc-field"><code class="godoc-field-sig">FG <span class="godoc-field-type">Colors</span></code> <div class="godoc-field-doc"><p>Foreground color attributes</p></div></li><li class="godoc-field"><code class="godoc-field-sig">BG <span class="godoc-field-type">Colors</span></code> <div class="godoc-field-doc"><p>Background color attributes</p></div></li><li class="godoc-field"><code class="godoc-field-sig">Columns <span class="godoc-field-type">[]Tint</span></code> <div class="godoc-field-doc"><p>Per-column color settings</p></div></li></ul></details>
+<section class="godoc-func" id="method-Tint-Apply">
+<h3 class="godoc-symbol">func (t Tint) Apply(text string) string</h3>
+<p class="godoc-source"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/tint.go#L16" target="_blank" rel="noopener">Source: renderer/tint.go:16</a></p>
+<div class="godoc-doc"><p>Apply applies the Tint&#39;s foreground and background colors to the given text, returning the text unchanged if no colors are set.</p></div>
+</section>
+</section></div><div class="sourcey-page-about flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))]"><p class="sourcey-edit-page text-sm"><a href="https://github.com/olekukonko/tablewriter/blob/master/renderer/blueprint.go" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[rgb(var(--color-gray-500))] hover:text-[rgb(var(--color-primary-ink))] dark:text-[rgb(var(--color-gray-400))] dark:hover:text-[rgb(var(--color-primary-light))] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"></path></svg>Edit this page</a></p></div><nav class="mt-8 flex items-stretch justify-between gap-4" aria-label="Previous and next page"><a href="/tablewriter/go-api/pkg-pkg-twwidth.html" class="group flex flex-col gap-1 px-4 py-3 rounded-lg border border-[rgb(var(--color-gray-200)/0.7)] dark:border-[rgb(var(--color-gray-800)/0.5)] hover:border-[rgb(var(--color-primary)/0.4)] dark:hover:border-[rgb(var(--color-primary-light)/0.3)] transition-colors no-underline"><span class="text-xs text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))]">← Previous</span><span class="text-sm font-medium [overflow-wrap:break-word] text-[rgb(var(--color-gray-700))] dark:text-[rgb(var(--color-gray-300))] group-hover:text-[rgb(var(--color-primary-ink))] dark:group-hover:text-[rgb(var(--color-primary-light))] transition-colors">pkg/twwidth</span></a><a href="/tablewriter/go-api/package-root.html" class="group flex flex-col gap-1 px-4 py-3 rounded-lg border border-[rgb(var(--color-gray-200)/0.7)] dark:border-[rgb(var(--color-gray-800)/0.5)] hover:border-[rgb(var(--color-primary)/0.4)] dark:hover:border-[rgb(var(--color-primary-light)/0.3)] transition-colors no-underline text-right ml-auto"><span class="text-xs text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))]">Next →</span><span class="text-sm font-medium [overflow-wrap:break-word] text-[rgb(var(--color-gray-700))] dark:text-[rgb(var(--color-gray-300))] group-hover:text-[rgb(var(--color-primary-ink))] dark:group-hover:text-[rgb(var(--color-primary-light))] transition-colors">tablewriter</span></a></nav><div class="mt-16 mb-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-[rgb(var(--color-gray-200)/0.7)] dark:border-[rgb(var(--color-gray-800)/0.5)] pt-6 text-xs text-[rgb(var(--color-gray-500))] dark:text-[rgb(var(--color-gray-400))]"><div class="flex flex-wrap items-center gap-x-4 gap-y-1"><a href="https://sourcey.com/docs" target="_blank" rel="noopener" class="hover:text-[rgb(var(--color-gray-700))] dark:hover:text-[rgb(var(--color-gray-200))] transition-colors">Docs by Sourcey</a></div><div class="flex flex-wrap items-center gap-x-5 gap-y-2"><span class="flex items-center gap-3.5"><a href="https://github.com/olekukonko/tablewriter" target="_blank" rel="noopener" aria-label="GitHub" class="hover:text-[rgb(var(--color-gray-700))] dark:hover:text-[rgb(var(--color-gray-200))] transition-colors"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" class="sourcey-social-icon flex-none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></div></div></div></div></main></div><dialog id="search-dialog" role="dialog" aria-label="Search" data-loading="Loading…" data-error="Search could not load." data-retry="Try again" data-empty="No results"><div class="search-dialog-inner"><div class="search-input-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="search-input-icon"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd"></path></svg><input id="search-input" aria-label="Search" type="text" placeholder="Search documentation…" autocomplete="off" spellcheck="false"/></div><div id="search-results" aria-live="polite"></div><div class="search-footer"><span class="search-footer-hint"><kbd>↑↓</kbd> navigate</span><span class="search-footer-hint"><kbd>↵</kbd> select</span><span class="search-footer-hint"><kbd>esc</kbd> close</span></div></div></dialog></div><script src="/tablewriter/_assets/6aeb69527308be7393c5/sourcey.js" defer></script></body></html>

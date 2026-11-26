@@ -1,0 +1,24 @@
+# TableWriter
+
+## Documentation
+
+- [Introduction](/tablewriter/introduction.md): What TableWriter is, what it can do, and how to install it.
+- [Quickstart](/tablewriter/quickstart.md): Build and render your first table in under a minute.
+- [Configuration](/tablewriter/configuration.md): The Config struct, ConfigBuilder, and the With* options that control every table.
+- [Rendering](/tablewriter/rendering.md): The render lifecycle, streaming tables, captions, and reusing a table.
+- [Data Input](/tablewriter/data-input.md): Feed tables from slices, structs, CSV files, and live streams.
+- [Renderers](/tablewriter/renderers.md): Every output format TableWriter supports, from Unicode tables to HTML, SVG, and color.
+- [Width & Truncation](/tablewriter/width-truncation.md): Column widths, wrapping, truncation, East Asian widths, and cell merging.
+- [The tw Package](/tablewriter/tw-package.md): Shared types, helpers, and presets — alignment, state, symbols, mappers, and slicers.
+- [csv2table Command-Line Tool](/tablewriter/cli.md): Render CSV files as tables from the terminal, with no Go code.
+- [Migration Guide](/tablewriter/migration.md): Moving from tablewriter v0.0.5 to v1 — what changed and how to update your code.
+
+## Go API
+
+- [github.com/olekukonko/tablewriter](/tablewriter/go-api/package-root.md): github.com/olekukonko/tablewriter
+- [pkg/twcache](/tablewriter/go-api/pkg-pkg-twcache.md): github.com/olekukonko/tablewriter/pkg/twcache
+- [pkg/twwarp](/tablewriter/go-api/pkg-pkg-twwarp.md): github.com/olekukonko/tablewriter/pkg/twwarp
+- [pkg/twwidth](/tablewriter/go-api/pkg-pkg-twwidth.md): Package twwidth provides intelligent East Asian width detection.
+- [renderer](/tablewriter/go-api/pkg-renderer.md): github.com/olekukonko/tablewriter/renderer
+- [tw](/tablewriter/go-api/pkg-tw.md): Package tw provides utility functions for text formatting, width calculation, and string manipulation specifically tailored for table rendering, including handling ANSI escape codes and Unicode text.
+- [Go API](/tablewriter/go-api.md): Go API for github.com/olekukonko/tablewriter across 6 packages.
